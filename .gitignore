@@ -1,0 +1,11 @@
+target/
+data/
+.venv/
+.DS_Store
+**/__pycache__/
+*.pyc
+*.so
+*.dylib
+*.dll
+.pytest_cache/
+node_modules/

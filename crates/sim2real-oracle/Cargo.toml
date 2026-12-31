@@ -1,0 +1,11 @@
+[package]
+name = "sim2real-oracle"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sim2real-core = { path = "../sim2real-core" }
+
+[lints]
+workspace = true

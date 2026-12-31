@@ -1,0 +1,16 @@
+[package]
+name = "sim2real-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "sim2real_core"
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+sim2real-core = { path = "../sim2real-core" }
+sim2real-oracle = { path = "../sim2real-oracle" }
+
+[lints]
+workspace = true

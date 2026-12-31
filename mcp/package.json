@@ -1,0 +1,12 @@
+{
+  "name": "sim2real-core-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Thin headless Node 22+ TypeScript MCP server (stdio + Streamable HTTP) for sim2real-core.",
+  "scripts": {
+    "start": "node --experimental-strip-types src/server.ts",
+    "test": "node --experimental-strip-types --test test/mcp.test.ts"
+  }
+}

@@ -1,0 +1,22 @@
+[package]
+name = "sim2real-py"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "sim2real_core_py"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+extension-module = ["pyo3/extension-module"]
+
+[dependencies]
+pyo3 = { version = "0.24", features = ["abi3-py311", "auto-initialize"] }
+sim2real-cli = { path = "../sim2real-cli" }
+sim2real-core = { path = "../sim2real-core" }
+sim2real-oracle = { path = "../sim2real-oracle" }
+
+[lints]
+workspace = true

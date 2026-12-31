@@ -1,0 +1,79 @@
+{
+  "benchmark": "mujoco_3d_peg_in_hole",
+  "tier": "tier_2_external_3d_physics",
+  "steps_per_scenario": 350,
+  "baselines_note": "DR_Robust_PD, RMA_10Hz, and ASAP_Markov_Delta are local deterministic analytical surrogates, not trained GPU neural RL policies.",
+  "wall_ms": 91.4,
+  "scenarios": {
+    "PLAIN_TRACKING_OIL": {
+      "det_diff": 0.0,
+      "controllers": {
+        "Sim2Real_Core_M5": {
+          "slip": 0.0227,
+          "stress": 1.438,
+          "wall": 0.326,
+          "err": 0.000557,
+          "chat": 0.00053,
+          "stiff": 47998.4,
+          "mu": 0.115
+        },
+        "DR_Robust_PD": {
+          "slip": 0.0671,
+          "stress": 2.5518,
+          "wall": 1.346,
+          "err": 0.003031,
+          "chat": 0.00153
+        },
+        "RMA_10Hz": {
+          "slip": 0.0594,
+          "stress": 3.0917,
+          "wall": 1.599,
+          "err": 0.002941,
+          "chat": 0.00208
+        },
+        "ASAP_Markov_Delta": {
+          "slip": 0.0557,
+          "stress": 2.9303,
+          "wall": 1.382,
+          "err": 0.001822,
+          "chat": 0.00121
+        }
+      }
+    },
+    "NIST_MULTI_STRESS_K1K2K3K4": {
+      "det_diff": 0.0,
+      "controllers": {
+        "Sim2Real_Core_M5": {
+          "slip": 0.0357,
+          "stress": 1.438,
+          "wall": 0.622,
+          "err": 0.001629,
+          "chat": 0.00033,
+          "stiff": 47833.5,
+          "mu": 0.135
+        },
+        "DR_Robust_PD": {
+          "slip": 0.0538,
+          "stress": 2.9443,
+          "wall": 2.021,
+          "err": 0.003467,
+          "chat": 0.00108
+        },
+        "RMA_10Hz": {
+          "slip": 0.0605,
+          "stress": 3.702,
+          "wall": 2.248,
+          "err": 0.003401,
+          "chat": 0.00133
+        },
+        "ASAP_Markov_Delta": {
+          "slip": 0.0593,
+          "stress": 2.9388,
+          "wall": 2.114,
+          "err": 0.002157,
+          "chat": 0.00062
+        }
+      }
+    }
+  }
+}

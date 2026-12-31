@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux x86_64
+            os: ubuntu-latest
+            install_mujoco: true
+          - name: Linux ARM64
+            os: ubuntu-24.04-arm
+            install_mujoco: true
+          - name: macOS ARM64
+            os: macos-latest
+            install_mujoco: true
+          - name: Windows x86_64
+            os: windows-latest
+            install_mujoco: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable + clippy
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Rust Clippy, Release Build & Workspace Tests
+        shell: bash
+        run: |
+          cargo clippy --workspace --release -- -D warnings
+          cargo build --release --workspace
+          cargo build --release -p sim2real-py --features extension-module
+          cargo test --workspace --release
+
+      - name: Canonical M4 Audit & Benchmark
+        shell: bash
+        run: |
+          BIN="./target/release/sim2real"
+          if [ -f "./target/release/sim2real.exe" ]; then BIN="./target/release/sim2real.exe"; fi
+          "$BIN" audit
+          "$BIN" bench --suite m4 --params profiles/calibrated_m4_v1.json
+
+      - name: Python Venv, Z3 Formal Proofs, Bridge, Replay & MuJoCo 3D
+        shell: bash
+        run: |
+          python -m venv .venv
+          if [ -f ".venv/bin/python" ]; then PY=".venv/bin/python"; else PY=".venv/Scripts/python.exe"; fi
+          "$PY" -m pip install --upgrade pip
+          "$PY" -m pip install maturin z3-solver numpy
+          if [ "${{ matrix.install_mujoco }}" = "true" ]; then
+            "$PY" -m pip install mujoco || echo "MuJoCo wheel unavailable on this runner; skipping strict MuJoCo check"
+          fi
+          "$PY" python/formal_invariants.py
+          "$PY" python/test_python_bridge.py
+          "$PY" python/bench_real_replay.py --smoke
+          if "$PY" -c "import mujoco" 2>/dev/null; then
+            "$PY" python/bench_mujoco_3d.py --smoke --strict
+          fi
+
+      - name: MCP Server Tests (Node 22+)
+        shell: bash
+        run: |
+          cd mcp
+          npm test

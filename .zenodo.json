@@ -1,0 +1,24 @@
+{
+  "title": "sim2real-core: Deterministic Zero-Heap 1 kHz Contact & Friction Control Core with Port-Hamiltonian Passivity Guard",
+  "upload_type": "software",
+  "description": "Deterministic, zero-heap, zero-unsafe 1 kHz contact and friction control core written in Rust with a Port-Hamiltonian passivity energy tank (V_pass == 0.0), GL(3) and Cattaneo-Mindlin tactile slip precursors, Dieterich-Ruina rate-and-state friction, Moreau-Signorini complementarity, Positive FOH Oustaloup-WLF viscoelastic memory, 128-contact SIMD SoA Helmholtz-Hodge load redistribution, 13 machine-verified Z3 SMT theorems, C11 FFI, lock-free SPSC shared memory, PyO3/ctypes bindings, and native MuJoCo 3D verification.",
+  "creators": [
+    {
+      "name": "Vaida, Roman"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "robotics",
+    "contact-control",
+    "sim-to-real",
+    "passivity-control",
+    "port-hamiltonian",
+    "tactile-sensing",
+    "friction-control",
+    "formal-verification",
+    "z3-smt",
+    "mujoco",
+    "rust"
+  ]
+}

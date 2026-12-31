@@ -1,0 +1,14 @@
+[build-system]
+requires = ["maturin>=1.5,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "sim2real-core"
+version = "0.1.0"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+description = "Deterministic 1 kHz contact & friction control core with passivity tank guard (Rust PyO3)"
+
+[tool.maturin]
+module-name = "sim2real_core"
+features = ["extension-module"]

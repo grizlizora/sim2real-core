@@ -1,0 +1,29 @@
+[package]
+name = "sim2real-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "sim2real_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sim2real"
+path = "src/main.rs"
+
+[features]
+default = []
+zenoh = ["dep:zenoh", "dep:tokio"]
+grpc = ["dep:tonic", "dep:tokio", "dep:bytes"]
+
+[dependencies]
+sim2real-core = { path = "../sim2real-core" }
+sim2real-oracle = { path = "../sim2real-oracle" }
+zenoh = { version = "1.2", optional = true }
+tonic = { version = "0.12", optional = true }
+bytes = { version = "1", optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "time"], optional = true }
+
+[lints]
+workspace = true

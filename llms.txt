@@ -1,0 +1,35 @@
+# sim2real-core
+
+> Deterministic, zero-heap, zero-unsafe 1 kHz contact and friction control core in Rust (`Copy`, `< 2048 B`) with a Port-Hamiltonian passivity energy tank (`V_pass == 0.0`) and 13 Z3 SMT formal theorems, exposed via Rust, C11/C++17 FFI, lock-free SPSC shared memory, PyO3/ctypes, UDP/HTTP/WS/Zenoh/gRPC, and MCP.
+
+## Verified Metrics (CPU-Only, Release Build)
+
+- **Tier-1 M4 Canonical Oracle (92 episodes):** `p99.9 = 2.4029`, `K1Slip = 0.1549`, `K1Lead = 16.8 ms`, `K2Strs = 0.6967`, `K3Chat = 0.0340`, `K4Drft = 0.1896`, `PROD = 0.870`, `V_pass = 0.0`, `Reflux = 0 ULP`, `rho_leak = 1.917e-19`, `RG_err = 8.311e-9`, `ablations_ok = true []`.
+- **1 kHz CPU Latency:** `1.21 us` single-contact; `5.80–6.34 us` 10-contact SIMD SoA + Helmholtz-Hodge load redistribution (`16x` under `100 us`).
+- **Formal Verification:** `13/13` Z3 SMT theorems `unsat` (`python/formal_invariants.py` + `python/formal_invariants_ext.py`), `ffi_extreme_rg_err = 4.088e-16`.
+- **Tier-2 Native MuJoCo 3D (`350` steps, `det_diff = 0.0`):**
+  - `PLAIN_TRACKING_OIL`: `max_slip = 0.0227`, `max_stress = 1.4380`, `wall_max = 0.326`, `mean_err = 0.000557`, `chatter = 0.00053`.
+  - `NIST_MULTI_STRESS_K1K2K3K4`: `max_slip = 0.0357`, `max_stress = 1.4380`, `wall_max = 0.622`, `mean_err = 0.001629`, `chatter = 0.00033`.
+- **Zero-Leakage Calibration:** `profiles/calibrated_m4_v1.json` honestly retains `nominal()` with `NO_BLIND_IMPROVEMENT`, `canary_blocked = true`, `zero_posthoc_offset = true`.
+
+## Documentation & Provenance Links
+
+- [README.md](README.md): Overview, architecture, quick start, verified highlights & 4-Tier Evidence Boundary.
+- [VERIFY.md](VERIFY.md): 1-command offline CPU verification (`./verify_all.sh`, `< 30 s`).
+- [docs/BENCHMARKS.md](docs/BENCHMARKS.md): Complete M4, Z3, MuJoCo 3D, calibration & replay tables.
+- [docs/INTEGRATION.md](docs/INTEGRATION.md): Rust, C11 FFI, 21.3 KiB SPSC SHM ring, PyO3/ctypes, CLI/daemon & MCP integration.
+- [docs/FAQ.md](docs/FAQ.md): Technical Q&A on passivity, surrogates vs neural RL, offline replay & boundaries.
+- [benchmarks/results/m4_cpu_bench.json](benchmarks/results/m4_cpu_bench.json): Tracked raw M4 92-episode JSON output.
+- [benchmarks/results/mujoco_3d_bench.json](benchmarks/results/mujoco_3d_bench.json): Tracked raw MuJoCo 3D JSON output.
+- [profiles/calibrated_m4_v1.json](profiles/calibrated_m4_v1.json): SHA-256 verified canonical parameter profile.
+
+## 4-Tier Honest Scope Boundaries
+
+- **Tier 1 (Verified):** Internal CPU analytical oracle + 13 Z3 SMT theorems + Rust `proptest` + extreme-scale C FFI. Baselines (`DR_Robust_PD`, `RMA_10Hz`, `ASAP_Markov_Delta`) are local deterministic analytical surrogates, NOT trained GPU neural RL policies.
+- **Tier 2 (Verified):** Native 3D MuJoCo 5-geom peg-in-hole scenarios against the same local analytical surrogates.
+- **Tier 3 (Smoke / Fail-Closed):** Offline replay (`M2=UNVERIFIABLE_OFFLINE`, `WRENCH=SYNTHETIC_SMOKE_FIXTURE`) and external `ARQ-CRISP` (`EXTERNAL_DATASET_NOT_CACHED` when absent).
+- **Tier 4 (Not Claimed):** Physical robot hardware deployment and GPU-trained neural RL policy benchmarks are explicitly NOT claimed.
+
+## License
+
+MIT License ([LICENSE](LICENSE)) — Copyright (c) 2026 Roman Vaida.
